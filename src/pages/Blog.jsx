@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Card, Form, Alert } from 'react-bootstrap';
-import Image from '../components/atoms/Image.jsx';
 import Text from '../components/atoms/Text.jsx';
 import Button from '../components/atoms/Button.jsx';
 import BlogService from '../services/BlogService.js';
@@ -195,9 +194,19 @@ export function Blog() {
         <Row className="g-4">
           {blogs.map((post) => (
             <Col md={6} key={post.id}>
-              <Card className="card-producto border-0 shadow-sm h-100">
-                <div className="img-wrap text-center">
-                  <Image src={post.imagenUrl || post.imagen} alt={post.titulo} />
+              <Card className="card-producto border-0 shadow-sm h-100 overflow-hidden">
+                <div style={{ width: '100%', height: '280px', overflow: 'hidden' }}>
+                  <img
+                    src={post.imagenUrl || post.imagen}
+                    alt={post.titulo}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center 25%',
+                      display: 'block',
+                    }}
+                  />
                 </div>
                 <Card.Body>
                   <small className="text-secondary d-block mb-1">
