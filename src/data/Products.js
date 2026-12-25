@@ -171,6 +171,8 @@ export const categoriasIniciales = [
   'Cocina & Taproom',
 ];
 
+export const usuariosIniciales = [];
+
 // --- Funciones de Utilidad y Formato ---
 export function formatoClp(valor) {
   return '$' + Number(valor || 0).toLocaleString('es-CL');
@@ -333,28 +335,17 @@ export function cerrarSesion() {
 }
 
 export function obtenerUsuarios() {
-  let guardados = [];
   try {
     const dato = JSON.parse(localStorage.getItem('usuariosGreenHouse'));
-    if (Array.isArray(dato)) {
-      guardados = dato;
-    }
+    return Array.isArray(dato) ? dato : [];
   } catch {
-    guardados = [];
+    return [];
   }
-  const correosGuardados = guardados.map((u) => String(u.email || '').toLowerCase());
-  const faltantes = usuariosIniciales.filter(
-    (u) => !correosGuardados.includes(u.email.toLowerCase())
-  );
-
-  const listaCompleta = [...faltantes, ...guardados];
-  localStorage.setItem('usuariosGreenHouse', JSON.stringify(listaCompleta));
-  return listaCompleta;
 }
 
 export function restaurarUsuarios() {
-  localStorage.setItem('usuariosGreenHouse', JSON.stringify(usuariosIniciales));
-  return usuariosIniciales;
+  localStorage.setItem('usuariosGreenHouse', JSON.stringify([]));
+  return [];
 }
 
 export function autenticar(email, password) {
