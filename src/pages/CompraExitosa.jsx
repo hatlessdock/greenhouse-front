@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatoClp } from '../data/Products.js';
 
@@ -22,6 +22,7 @@ function etiquetaPago(codigo) {
 
 export function CompraExitosa() {
   const resumen = leerResumen();
+  const [copiado, setCopiado] = useState(false);
 
   const direccionTexto = [
     resumen?.datos?.direccion,
@@ -30,6 +31,34 @@ export function CompraExitosa() {
   ]
     .filter(Boolean)
     .join(', ');
+
+  const esTransferencia =
+    resumen?.datos?.pago === 'transferencia' && resumen?.datosTransferencia;
+
+  const copiarDatosTransferencia = async () => {
+    if (!resumen?.datosTransferencia) return;
+    const d = resumen.datosTransferencia;
+    const texto = [
+      `Titular: ${d.titular}`,
+      `RUT: ${d.rut}`,
+      `Banco: ${d.banco}`,
+      `Tipo de cuenta: ${d.tipoCuenta}`,
+      `N° de cuenta: ${d.numeroCuenta}`,
+      `Correo: ${d.correo}`,
+      `Monto: ${formatoClp(resumen.total || 0)}`,
+      resumen.nroOrden ? `Asunto / Orden: ${resumen.nroOrden}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      setCopiado(false);
+    }
+  };
 
   return (
     <div className="container py-5">
@@ -66,6 +95,56 @@ export function CompraExitosa() {
               )}
             </div>
           </div>
+
+          {esTransferencia && (
+            <div className="card border-0 shadow-sm mt-4">
+              <div className="card-body p-4 text-start">
+                <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                  <h2 className="h5 fw-bold text-primary mb-0">
+                    Datos para transferencia bancaria
+                  </h2>
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${
+                      copiado ? 'btn-success' : 'btn-outline-primary'
+                    }`}
+                    onClick={copiarDatosTransferencia}
+                  >
+                    {copiado ? '✓ ¡Datos copiados!' : 'Copiar datos'}
+                  </button>
+                </div>
+
+                <ul className="list-unstyled small mb-3">
+                  <li>
+                    <strong>Titular:</strong> {resumen.datosTransferencia.titular}
+                  </li>
+                  <li>
+                    <strong>RUT:</strong> {resumen.datosTransferencia.rut}
+                  </li>
+                  <li>
+                    <strong>Banco:</strong> {resumen.datosTransferencia.banco}
+                  </li>
+                  <li>
+                    <strong>Tipo de cuenta:</strong> {resumen.datosTransferencia.tipoCuenta}
+                  </li>
+                  <li>
+                    <strong>N° de cuenta:</strong> {resumen.datosTransferencia.numeroCuenta}
+                  </li>
+                  <li>
+                    <strong>Correo:</strong> {resumen.datosTransferencia.correo}
+                  </li>
+                  <li>
+                    <strong>Monto a transferir:</strong> {formatoClp(resumen.total || 0)}
+                  </li>
+                </ul>
+
+                <p className="small text-secondary mb-0">
+                  Recuerda enviarnos el comprobante por WhatsApp indicando tu código de pedido{' '}
+                  <strong>{resumen.nroOrden}</strong>.
+                </p>
+              </div>
+            </div>
+          )}
 
           {resumen && (
             <div className="resumen-caja p-4 mt-4 text-start">
