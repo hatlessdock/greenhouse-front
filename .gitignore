@@ -1,0 +1,20 @@
+# Node / Vite
+node_modules/
+dist/
+coverage/
+*.local
+
+#Entorno y secretos
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Documentos de evaluacion (solo locales)
+Docs/

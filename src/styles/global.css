@@ -1,0 +1,147 @@
+:root {
+  --gh-verde: #1b5e20;
+  --gh-verde-hover: #123d16;
+  --gh-verde-suave: #e8f5e9;
+  --gh-ambar: #e09f24;
+  --gh-ambar-hover: #c58818;
+  --gh-oscuro: #1e1915;
+  --gh-fondo: #f7f5f0;
+  --gh-texto: #24211e;
+
+  /* Sobrescribe el color primario de Bootstrap en toda la app */
+  --bs-primary: #1b5e20;
+  --bs-primary-rgb: 27, 94, 32;
+  --bs-link-color: #1b5e20;
+  --bs-link-hover-color: #123d16;
+}
+
+body {
+  background-color: var(--gh-fondo);
+  color: var(--gh-texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Navbar y Footer con estilo patio cervecero */
+.navbar-greenhouse {
+  background-color: var(--gh-oscuro) !important;
+  border-bottom: 3px solid var(--gh-verde);
+}
+
+.navbar-greenhouse .navbar-brand,
+.navbar-greenhouse .nav-link {
+  color: #f5f2eb !important;
+}
+
+.navbar-greenhouse .nav-link:hover,
+.navbar-greenhouse .nav-link:focus {
+  color: var(--gh-ambar) !important;
+}
+
+.footer-greenhouse {
+  background-color: var(--gh-oscuro);
+  color: #e6e2da;
+  border-top: 4px solid var(--gh-verde);
+}
+
+/* Hero principal */
+.hero-greenhouse {
+  background: linear-gradient(135deg, #1b5e20 0%, #143d18 55%, #1e1915 100%) !important;
+  color: #ffffff !important;
+  border-radius: 1rem;
+}
+
+.hero-greenhouse h1,
+.hero-greenhouse p {
+  color: #ffffff;
+}
+
+/* Botones principales en verde Green House */
+.btn-primary {
+  background-color: var(--gh-verde) !important;
+  border-color: var(--gh-verde) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--gh-verde-hover) !important;
+  border-color: var(--gh-verde-hover) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-primary {
+  color: var(--gh-verde) !important;
+  border-color: var(--gh-verde) !important;
+  background-color: transparent;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--gh-verde) !important;
+  border-color: var(--gh-verde) !important;
+  color: #ffffff !important;
+}
+
+/* Botón dorado cerveza */
+.btn-ambar {
+  background-color: var(--gh-ambar) !important;
+  border-color: var(--gh-ambar) !important;
+  color: #1e1915 !important;
+  font-weight: 600;
+}
+
+.btn-ambar:hover,
+.btn-ambar:focus {
+  background-color: var(--gh-ambar-hover) !important;
+  border-color: var(--gh-ambar-hover) !important;
+  color: #1e1915 !important;
+}
+
+.text-primary {
+  color: var(--gh-verde) !important;
+}
+
+/* Tarjetas y cajas */
+.card {
+  border-radius: 0.75rem;
+}
+
+.precio-tachado {
+  text-decoration: line-through;
+  color: #8c857b;
+  font-size: 0.9rem;
+}
+
+.resumen-caja {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  border: 1px solid #e5dfd5;
+}
+
+/* Botón flotante de WhatsApp */
+.btn-whatsapp-flotante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1050;
+  background-color: #25d366;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.btn-whatsapp-flotante:hover {
+  background-color: #1ebe5d;
+  color: #ffffff;
+}
+
+
+.navbar-greenhouse .nav-link,
+.navbar-greenhouse .navbar-brand,
+.navbar-greenhouse .btn {
+  white-space: nowrap;
+}
