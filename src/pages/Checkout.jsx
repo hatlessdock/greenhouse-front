@@ -7,6 +7,7 @@ import {
   obtenerSesion,
   precioSocio,
   formatoClp,
+  esDespachable,
 } from '../data/Products.js';
 import OrdenService from '../services/OrdenService.js';
 import UbicacionService from '../services/UbicacionService.js';
@@ -98,7 +99,7 @@ function construirUrlWhatsApp(resumen) {
   lineas.push(`*Email:* ${resumen.datos.email}`);
 
   if (resumen.datos.entrega === 'retiro') {
-    lineas.push('*Entrega:* Retiro en Green House (Ruta 68 Km 45, Curacaví)');
+    lineas.push('*Entrega:* Retiro / Consumo en Green House (Ruta 68 Km 45, Curacaví)');
   } else {
     const ubicacion = [resumen.datos.direccion, resumen.datos.comuna, resumen.datos.region]
       .filter(Boolean)
@@ -125,6 +126,9 @@ export function Checkout() {
   const navigate = useNavigate();
   const limitesEdad = obtenerLimitesEdad(18, 120);
   const esTestKarma = typeof window !== 'undefined' && Boolean(window.__karma__);
+
+  const itemsSoloLocal = carrito.filter((item) => !esDespachable(item));
+  const permiteDespacho = itemsSoloLocal.length === 0;
 
   const direccionInicial =
     typeof sesion?.direccion === 'string'
@@ -162,6 +166,12 @@ export function Checkout() {
   const [errores, setErrores] = useState({});
   const [errorGeneral, setErrorGeneral] = useState('');
   const [enviando, setEnviando] = useState(false);
+
+  useEffect(() => {
+    if (!permiteDespacho && entrega === 'domicilio') {
+      setEntrega('retiro');
+    }
+  }, [permiteDespacho, entrega]);
 
   useEffect(() => {
     if (esTestKarma) {
@@ -350,6 +360,7 @@ export function Checkout() {
     evento.preventDefault();
     setErrorGeneral('');
     const nuevosErrores = {};
+    const entregaFinal = permiteDespacho ? entrega : 'retiro';
 
     if (nombre.trim().length < 2) {
       nuevosErrores.nombre = 'El nombre debe tener al menos 2 caracteres.';
@@ -364,13 +375,13 @@ export function Checkout() {
       }
     }
 
-    if (entrega === 'domicilio' && !direccion.trim()) {
+    if (entregaFinal === 'domicilio' && !direccion.trim()) {
       nuevosErrores.direccion = 'Debes indicar una dirección de envío.';
     }
-    if (entrega === 'domicilio' && regiones.length > 0 && !regionNombre.trim()) {
+    if (entregaFinal === 'domicilio' && regiones.length > 0 && !regionNombre.trim()) {
       nuevosErrores.region = 'Debes seleccionar una región.';
     }
-    if (entrega === 'domicilio' && !comuna.trim()) {
+    if (entregaFinal === 'domicilio' && !comuna.trim()) {
       nuevosErrores.comuna = 'Debes indicar la comuna.';
     }
 
@@ -390,10 +401,10 @@ export function Checkout() {
         nombre: nombre.trim(),
         email: email.trim(),
         fechaNacimiento,
-        entrega,
-        direccion: direccionCompleta,
-        comuna: comuna.trim(),
-        region: regionNombre.trim(),
+        entrega: entregaFinal,
+        direccion: entregaFinal === 'domicilio' ? direccionCompleta : '',
+        comuna: entregaFinal === 'domicilio' ? comuna.trim() : '',
+        region: entregaFinal === 'domicilio' ? regionNombre.trim() : '',
         pago,
         modalidad: sesion ? 'Socio registrado' : 'Invitado',
       },
@@ -417,14 +428,14 @@ export function Checkout() {
       usuarioId: sesion?.id ? Number(sesion.id) : ID_USUARIO_INVITADO,
       estado: 'aprobada',
       metodoPago: pago,
-      entrega,
-      calle: entrega === 'domicilio' ? direccion.trim() : null,
-      numero: entrega === 'domicilio' && numero.trim() ? numero.trim() : null,
+      entrega: entregaFinal,
+      calle: entregaFinal === 'domicilio' ? direccion.trim() : null,
+      numero: entregaFinal === 'domicilio' && numero.trim() ? numero.trim() : null,
       complemento:
-        entrega === 'domicilio' && complemento.trim() ? complemento.trim() : null,
-      comuna: entrega === 'domicilio' ? comuna.trim() : null,
+        entregaFinal === 'domicilio' && complemento.trim() ? complemento.trim() : null,
+      comuna: entregaFinal === 'domicilio' ? comuna.trim() : null,
       region:
-        entrega === 'domicilio' && regionNombre.trim() ? regionNombre.trim() : null,
+        entregaFinal === 'domicilio' && regionNombre.trim() ? regionNombre.trim() : null,
       items: itemsPayload,
     };
 
@@ -554,7 +565,7 @@ export function Checkout() {
                       onChange={(e) => setEntrega(e.target.value)}
                     />
                     <label className="form-check-label" htmlFor="entrega-retiro">
-                      Retiro en Green House (Ruta 68 Km 45, Curacaví)
+                      Retiro / Consumo en Green House (Ruta 68 Km 45, Curacaví)
                     </label>
                   </div>
                   <div className="form-check">
@@ -565,15 +576,33 @@ export function Checkout() {
                       id="entrega-domicilio"
                       value="domicilio"
                       checked={entrega === 'domicilio'}
+                      disabled={!permiteDespacho}
                       onChange={(e) => setEntrega(e.target.value)}
                     />
-                    <label className="form-check-label" htmlFor="entrega-domicilio">
-                      Despacho a domicilio (coordinar costo por WhatsApp)
+                    <label
+                      className={`form-check-label ${
+                        !permiteDespacho ? 'text-muted' : ''
+                      }`}
+                      htmlFor="entrega-domicilio"
+                    >
+                      Despacho a domicilio (solo Botellas 330 cc y Growlers 1.9 L)
                     </label>
                   </div>
+
+                  {!permiteDespacho && (
+                    <div className="alert alert-warning py-2 small mt-2 mb-0">
+                      🍻 El despacho a domicilio está deshabilitado porque tu pedido incluye
+                      productos exclusivos del local ({itemsSoloLocal.map((i) => i.nombre).join(', ')}).
+                      Si prefieres envío a casa,{' '}
+                      <Link to="/carrito" className="alert-link">
+                        edita tu carrito
+                      </Link>{' '}
+                      y deja solo Botellas 330 cc o Growlers 1.9 L.
+                    </div>
+                  )}
                 </div>
 
-                {entrega === 'domicilio' && (
+                {entrega === 'domicilio' && permiteDespacho && (
                   <>
                     <div className="row g-2 mb-3">
                       <div className="col-sm-8">
@@ -750,21 +779,33 @@ export function Checkout() {
           <div className="resumen-caja p-4 sticky-lg-top">
             <h2 className="h5 fw-bold mb-3">Resumen del pedido</h2>
             <ul className="list-unstyled mb-3">
-              {carrito.map((item) => (
-                <li
-                  key={item.id}
-                  className="d-flex justify-content-between small mb-2"
-                >
-                  <span>
-                    {item.nombre} × {item.cantidad}
-                  </span>
-                  <span className="fw-semibold">
-                    {formatoClp(
-                      precioSocio(item.precioFinal, sesion, item.id) * item.cantidad
-                    )}
-                  </span>
-                </li>
-              ))}
+              {carrito.map((item) => {
+                const despachable = esDespachable(item);
+                return (
+                  <li
+                    key={item.id}
+                    className="d-flex justify-content-between align-items-start small mb-2 gap-2"
+                  >
+                    <div>
+                      <div>
+                        {item.nombre} × {item.cantidad}
+                      </div>
+                      <span
+                        className={`badge ${
+                          despachable ? 'text-bg-success' : 'text-bg-warning'
+                        }`}
+                      >
+                        {despachable ? '🚚 Envío y Retiro' : '🍻 Solo en local'}
+                      </span>
+                    </div>
+                    <span className="fw-semibold text-nowrap">
+                      {formatoClp(
+                        precioSocio(item.precioFinal, sesion, item.id) * item.cantidad
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
             <hr />
             <div className="d-flex justify-content-between">

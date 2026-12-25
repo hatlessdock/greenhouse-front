@@ -173,6 +173,17 @@ export const categoriasIniciales = [
 
 export const usuariosIniciales = [];
 
+// --- Regla de envío a domicilio (solo Botellas 330 cc y Growlers 1.9 L) ---
+export function esDespachable(item) {
+  if (!item) return false;
+  const cat = String(item.categoria || '').toLowerCase();
+  if (cat) {
+    return cat.includes('botella') || cat.includes('330') || cat.includes('growler');
+  }
+  const nombre = String(item.nombre || '').toLowerCase();
+  return nombre.includes('botella') || nombre.includes('330') || nombre.includes('growler');
+}
+
 // --- Funciones de Utilidad y Formato ---
 export function formatoClp(valor) {
   return '$' + Number(valor || 0).toLocaleString('es-CL');
@@ -252,7 +263,12 @@ export function agregarAlCarrito(producto, cantidad = 1) {
   if (existe) {
     nuevoCarrito = carrito.map((item) =>
       Number(item.id) === Number(producto.id)
-        ? { ...item, cantidad: nuevaCantidad, stock: stockDisponible }
+        ? {
+            ...item,
+            categoria: producto.categoria || item.categoria || '',
+            cantidad: nuevaCantidad,
+            stock: stockDisponible,
+          }
         : item
     );
   } else {
@@ -261,6 +277,7 @@ export function agregarAlCarrito(producto, cantidad = 1) {
       {
         id: producto.id,
         nombre: producto.nombre,
+        categoria: producto.categoria || '',
         imagen: producto.imagen || producto.imagenUrl,
         precio: producto.precio,
         precioFinal: unitario,
