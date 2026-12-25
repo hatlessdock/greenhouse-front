@@ -12,7 +12,7 @@ describe('Footer Component', () => {
 
   it('muestra el nombre de la taberna', () => {
     render(<Footer />);
-    expect(screen.getByText('La Taberna de Snorlax')).toBeTruthy();
+    expect(screen.getByText('Green House')).toBeTruthy();
   });
 
   it('muestra los avisos legales', () => {

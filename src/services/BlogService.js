@@ -2,6 +2,11 @@
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
 
+const authHeaders = () => {
+  const token = localStorage.getItem('token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
 function extraerLista(data, clave) {
   if (Array.isArray(data)) {
     return data;
@@ -26,6 +31,20 @@ class BlogService {
 
   async obtenerBlog(id) {
     const response = await axios.get(`${BASE_URL}/blog/${id}`);
+    return response.data;
+  }
+
+  async crearBlog(datos) {
+    const response = await axios.post(`${BASE_URL}/blog`, datos, {
+      headers: authHeaders(),
+    });
+    return response.data;
+  }
+
+  async eliminarBlog(id) {
+    const response = await axios.delete(`${BASE_URL}/blog/${id}`, {
+      headers: authHeaders(),
+    });
     return response.data;
   }
 }

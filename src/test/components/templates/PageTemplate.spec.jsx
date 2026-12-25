@@ -29,7 +29,7 @@ describe('PageTemplate Component', () => {
   it('incluye la Navbar y el Footer', () => {
     montarTemplate();
     expect(screen.getByText(/Cart \(0\)/)).toBeTruthy();
-    expect(screen.getByText('La Taberna de Snorlax')).toBeTruthy();
+    expect(screen.getByText('Green House')).toBeTruthy();
   });
 
   it('ubica el Footer despues del contenido principal', () => {
