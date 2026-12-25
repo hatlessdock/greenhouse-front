@@ -14,6 +14,7 @@ import {
   precioSocio,
   formatoClp,
   precioFinal,
+  esDespachable,
 } from '../../data/Products.js';
 
 export function ProductCard({ producto, product }) {
@@ -28,6 +29,7 @@ export function ProductCard({ producto, product }) {
   const descripcion = item.descripcion || item.description;
   const imagen = item.imagen || item.imagenUrl || item.image;
   const precioBase = item.precio ?? item.price ?? 0;
+  const despachable = esDespachable(item);
 
   const tieneStock = item.stock !== undefined && item.stock !== null;
   const stock = tieneStock ? Number(item.stock) : 10;
@@ -53,6 +55,7 @@ export function ProductCard({ producto, product }) {
       {
         id: item.id,
         nombre: nombre,
+        categoria: item.categoria || '',
         imagen: imagen,
         precio: precioBase,
         descuento: item.descuento || 0,
@@ -85,6 +88,13 @@ export function ProductCard({ producto, product }) {
       </span>
     );
   };
+
+  const renderBadgeEntrega = () =>
+    despachable ? (
+      <span className="badge text-bg-success">🚚 Envío y Retiro</span>
+    ) : (
+      <span className="badge text-bg-warning">🍻 Solo en local</span>
+    );
 
   return (
     <div className="col-12 col-md-6 col-xl-4 mb-4">
@@ -121,6 +131,7 @@ export function ProductCard({ producto, product }) {
             price={formatoClp(final)}
           />
           <div className="mt-2 d-flex align-items-center gap-2 flex-wrap">
+            {renderBadgeEntrega()}
             {renderBadgeStock()}
             {enCarrito > 0 && !agotado && (
               <span className="small text-secondary">
@@ -206,15 +217,16 @@ export function ProductCard({ producto, product }) {
               </div>
             </div>
             <div className="col-md-7">
-              <div className="mb-2">
+              <div className="mb-2 d-flex flex-wrap gap-2">
+                {renderBadgeEntrega()}
                 {item.categoria && (
-                  <span className="badge text-bg-dark me-2">{item.categoria}</span>
+                  <span className="badge text-bg-dark">{item.categoria}</span>
                 )}
                 {item.estilo && (
-                  <span className="badge text-bg-warning me-2">{item.estilo}</span>
+                  <span className="badge text-bg-warning">{item.estilo}</span>
                 )}
                 {enOferta && (
-                  <span className="badge badge-oferta me-2">-{item.descuento}%</span>
+                  <span className="badge badge-oferta">-{item.descuento}%</span>
                 )}
                 {socioElegido && (
                   <span className="badge text-bg-success">🎉 -10% Socio</span>
