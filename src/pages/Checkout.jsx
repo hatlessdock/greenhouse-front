@@ -17,6 +17,15 @@ const ID_USUARIO_INVITADO = 2;
 
 const TELEFONO_GREENHOUSE = '56954233246';
 
+const DATOS_TRANSFERENCIA = {
+  titular: 'Cervecería Green House',
+  rut: '12.467.215-5',
+  banco: 'BancoEstado',
+  tipoCuenta: 'Cuenta RUT / Cuenta Vista',
+  numeroCuenta: '12467215',
+  correo: 'pagos@greenhouse.cl',
+};
+
 function formatearFechaInput(fecha) {
   const anio = fecha.getFullYear();
   const mes = String(fecha.getMonth() + 1).padStart(2, '0');
@@ -99,6 +108,11 @@ function construirUrlWhatsApp(resumen) {
 
   lineas.push(`*Medio de pago:* ${etiquetaPago(resumen.datos.pago)}`);
 
+  if (resumen.datos.pago === 'transferencia') {
+    lineas.push('');
+    lineas.push('Envío mi comprobante de transferencia a continuación.');
+  }
+
   return `https://wa.me/${TELEFONO_GREENHOUSE}?text=${encodeURIComponent(
     lineas.join('\n')
   )}`;
@@ -144,6 +158,7 @@ export function Checkout() {
   const [comuna, setComuna] = useState(comunaInicial);
   const [entrega, setEntrega] = useState('retiro');
   const [pago, setPago] = useState('transferencia');
+  const [copiado, setCopiado] = useState(false);
   const [errores, setErrores] = useState({});
   const [errorGeneral, setErrorGeneral] = useState('');
   const [enviando, setEnviando] = useState(false);
@@ -182,6 +197,26 @@ export function Checkout() {
 
     cargarComunas();
   }, [regionId, esTestKarma]);
+
+  const copiarDatosTransferencia = async () => {
+    const texto = [
+      `Titular: ${DATOS_TRANSFERENCIA.titular}`,
+      `RUT: ${DATOS_TRANSFERENCIA.rut}`,
+      `Banco: ${DATOS_TRANSFERENCIA.banco}`,
+      `Tipo de cuenta: ${DATOS_TRANSFERENCIA.tipoCuenta}`,
+      `N° de cuenta: ${DATOS_TRANSFERENCIA.numeroCuenta}`,
+      `Correo: ${DATOS_TRANSFERENCIA.correo}`,
+      `Monto: ${formatoClp(total)}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      setCopiado(false);
+    }
+  };
 
   if (carrito.length === 0) {
     return (
@@ -291,7 +326,11 @@ export function Checkout() {
 
   const finalizarCompra = (resumen) => {
     const urlWhatsApp = construirUrlWhatsApp(resumen);
-    const resumenConWhatsApp = { ...resumen, urlWhatsApp };
+    const resumenConWhatsApp = {
+      ...resumen,
+      urlWhatsApp,
+      datosTransferencia: DATOS_TRANSFERENCIA,
+    };
 
     localStorage.setItem(CLAVE_RESUMEN, JSON.stringify(resumenConWhatsApp));
     vaciarCarrito();
@@ -643,7 +682,7 @@ export function Checkout() {
                 )}
 
                 <h2 className="h5 fw-bold mt-4 mb-3">2. Forma de pago</h2>
-                <div className="mb-4">
+                <div className="mb-3">
                   <label htmlFor="co-pago" className="form-label">
                     ¿Cómo prefieres pagar?
                   </label>
@@ -657,10 +696,40 @@ export function Checkout() {
                     <option value="efectivo">Efectivo al retirar / recibir</option>
                     <option value="tarjeta">Tarjeta (débito / crédito en local)</option>
                   </select>
-                  <div className="form-text">
-                    Al confirmar, guardaremos tu pedido y abriremos WhatsApp para
-                    coordinar el pago y la entrega directo con Green House.
+                </div>
+
+                {pago === 'transferencia' && (
+                  <div className="alert alert-light border mb-4">
+                    <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                      <strong className="text-primary">Datos para transferencia</strong>
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${
+                          copiado ? 'btn-success' : 'btn-outline-primary'
+                        }`}
+                        onClick={copiarDatosTransferencia}
+                      >
+                        {copiado ? '✓ ¡Datos copiados!' : 'Copiar datos'}
+                      </button>
+                    </div>
+                    <ul className="list-unstyled small mb-2">
+                      <li><strong>Titular:</strong> {DATOS_TRANSFERENCIA.titular}</li>
+                      <li><strong>RUT:</strong> {DATOS_TRANSFERENCIA.rut}</li>
+                      <li><strong>Banco:</strong> {DATOS_TRANSFERENCIA.banco}</li>
+                      <li><strong>Tipo de cuenta:</strong> {DATOS_TRANSFERENCIA.tipoCuenta}</li>
+                      <li><strong>N° de cuenta:</strong> {DATOS_TRANSFERENCIA.numeroCuenta}</li>
+                      <li><strong>Correo:</strong> {DATOS_TRANSFERENCIA.correo}</li>
+                      <li><strong>Monto a transferir:</strong> {formatoClp(total)}</li>
+                    </ul>
+                    <p className="small text-secondary mb-0">
+                      Luego de transferir, confirma tu pedido y envíanos el comprobante por WhatsApp.
+                    </p>
                   </div>
+                )}
+
+                <div className="form-text mb-3">
+                  Al confirmar, guardaremos tu pedido y abriremos WhatsApp para
+                  coordinar el pago y la entrega directo con Green House.
                 </div>
 
                 <button
