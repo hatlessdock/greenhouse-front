@@ -22,7 +22,6 @@ body {
   box-sizing: border-box;
 }
 
-/* Marco central blanco/hueso donde vive tu contenido */
 .site-container {
   width: 100%;
   max-width: 1180px;
@@ -32,7 +31,6 @@ body {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* En celulares y tablets quitamos el fondo lateral para que cargue rápido */
 @media (max-width: 991px) {
   body {
     background-image: none;
