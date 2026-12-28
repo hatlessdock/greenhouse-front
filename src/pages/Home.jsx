@@ -1,59 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  obtenerProductos,
-  guardarProductos,
-} from '../data/Products.js';
-import ProductCard from '../components/organisms/ProductCard.jsx';
+import { obtenerProductos, guardarProductos } from '../data/Products.js';
 import ProductoService from '../services/ProductoService.js';
-import CategoriaService from '../services/CategoriaService.js';
-
+import ProductCard from '../components/organisms/ProductCard.jsx';
 
 const WHATSAPP_NUMERO = '56954233246';
-const MSG_TOUR = encodeURIComponent(
-  'Hola Green House! Me gustaría consultar disponibilidad y valores para el Tour Cervecero en Curacaví 🍺'
-);
-
-const CATEGORIAS_RESPALDO = [
-  'Botellas 330 cc',
-  'Growlers 1.9 L',
-  'Schops (Local)',
-  'Cocina & Taproom',
-];
-
-const FORMATOS_CERVEZA = [
-  {
-    icono: '🍺',
-    titulo: 'Schop en el Local',
-    medida: '500 cc',
-    precio: 'Desde $4.000',
-    detalle: 'Servido bien helado directo de barril en nuestro patio al aire libre.',
-    categoria: 'Schops (Local)',
-  },
-  {
-    icono: '🍾',
-    titulo: 'Botella Individual',
-    medida: '330 cc',
-    precio: 'Desde $2.500',
-    detalle: 'Ideal para probar distintos estilos o armar tu pack para llevar a casa.',
-    categoria: 'Botellas 330 cc',
-  },
-  {
-    icono: '🏺',
-    titulo: 'Botellón / Growler',
-    medida: '1.9 L (1.900 cc)',
-    precio: 'Desde $8.000',
-    detalle: 'Llenado fresco al momento directo desde la línea. ¡Trae tu botellón y recarga!',
-    categoria: 'Growlers 1.9 L',
-  },
-];
 
 export function Home() {
-  const [productos, setProductos] = useState(() => {
-    const datos = obtenerProductos();
-    return Array.isArray(datos) ? datos : [];
-  });
-  const [categorias, setCategorias] = useState(CATEGORIAS_RESPALDO);
+  const [productos, setProductos] = useState(obtenerProductos());
 
   useEffect(() => {
     ProductoService.getAllProductos()
@@ -63,265 +17,187 @@ export function Home() {
           guardarProductos(lista);
         }
       })
-      .catch((error) => {
-        console.log('Error al obtener productos del backend:', error);
-      });
-
-    CategoriaService.listarCategorias()
-      .then((lista) => {
-        if (Array.isArray(lista) && lista.length > 0) {
-          const nombres = [];
-          for (let i = 0; i < lista.length; i++) {
-            if (lista[i].nombre) {
-              nombres.push(lista[i].nombre);
-            }
-          }
-          if (nombres.length > 0) {
-            setCategorias(nombres);
-          }
-        }
-      })
       .catch(() => {
-        setCategorias(CATEGORIAS_RESPALDO);
+        // Si el backend tarda en responder, mantiene el catálogo local
       });
   }, []);
 
   const destacados = productos.slice(0, 3);
 
   return (
-    <>
-      {}
-      <section className="container mt-4">
-        <div className="hero-greenhouse p-4 p-md-5 shadow">
-          <div className="row align-items-center g-4">
+    <div>
+      {/* 1. HERO OSCURO EDITORIAL */}
+      <section className="gh-hero">
+        <div className="container py-5">
+          <div className="row">
             <div className="col-lg-7">
-              <span className="badge bg-warning text-dark mb-3 px-3 py-2">
-                LA CERVECERÍA DE CURACAVÍ · RUTA 68 KM 45
-              </span>
-              <h1 className="display-5 fw-bold mb-3">
-                Cerveza Artesanal con Identidad
+              <p className="gh-kicker mb-2">Curacaví · Ruta 68 Km 45</p>
+              <h1 className="gh-hero-title mb-3">
+                Cerveza artesanal fresca, directo desde nuestro patio.
               </h1>
-              <p className="lead mb-4 opacity-90">
-                Fría, natural y local. Elaboramos nuestras propias recetas en
-                Curacaví —<strong>Blonde Brasil</strong>, <strong>Lost Cat</strong>,{' '}
-                <strong>IPA Compa</strong> y <strong>San Juan</strong>— disponibles en
-                schop de 500 cc en nuestro patio, botellas de 330 cc y botellones de 1.9 L.
+              <p className="lead text-light opacity-75 mb-4">
+                Elaborada en lotes pequeños en Curacaví. Pide nuestras botellas de 330 cc
+                y growlers de 1.9 L con despacho a casa, o ven a disfrutar schops y parrilla
+                al aire libre.
               </p>
-              <div className="d-flex flex-wrap gap-2">
-                <Link to="/productos" className="btn btn-ambar btn-lg">
-                  Ver carta y formatos
+              <div className="d-flex flex-wrap gap-3">
+                <Link to="/productos" className="btn btn-gh-gold">
+                  Ver cervezas y carta
                 </Link>
-                <a
-                  href="#tour-cervecero"
-                  className="btn btn-outline-light btn-lg"
+                <Link
+                  to="/contacto"
+                  className="btn btn-outline-light fw-semibold px-4 py-2 d-flex align-items-center"
                 >
-                  Tours cerveceros
-                </a>
+                  📍 Cómo llegar
+                </Link>
               </div>
-            </div>
-
-            <div className="col-lg-5 text-center">
-              <img
-                src="/imagenes/growlers-hero.jpg"
-                alt="Growlers artesanales Green House Curacaví"
-                className="img-fluid rounded-4 shadow"
-                style={{ maxHeight: '300px', objectFit: 'cover' }}
-              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Formatos, cc y precios referenciales */}
-      <section className="container my-5">
-        <div className="text-center mb-4">
-          <span className="text-uppercase small fw-bold text-primary">
-            Elige cómo disfrutarla
-          </span>
-          <h2 className="h3 fw-bold mt-1">Nuestros Formatos y Precios</h2>
-        </div>
-
-        <div className="row g-4">
-          {FORMATOS_CERVEZA.map((f) => (
-            <div key={f.titulo} className="col-md-4">
-              <div className="card border-0 shadow-sm h-100 text-center p-4">
-                <div className="fs-1 mb-2">{f.icono}</div>
-                <h3 className="h5 fw-bold mb-1">{f.titulo}</h3>
-                <div className="mb-2">
-                  <span className="badge text-bg-dark px-3 py-2 me-2">
-                    {f.medida}
-                  </span>
-                  <span className="badge bg-warning text-dark px-3 py-2">
-                    {f.precio}
-                  </span>
-                </div>
-                <p className="small text-secondary mb-3">{f.detalle}</p>
-                <div className="mt-auto">
-                  <Link to="/productos" className="btn btn-outline-primary btn-sm">
-                    Ver {f.categoria}
-                  </Link>
-                </div>
-              </div>
+      {/* 2. SECCIÓN NUESTRA HISTORIA / IDENTIDAD (BLOQUE CLARO) */}
+      <section className="py-5 bg-white border-bottom">
+        <div className="container py-3">
+          <div className="row align-items-center g-4">
+            <div className="col-lg-5">
+              <p className="gh-kicker mb-1">Nuestra Cervecería</p>
+              <h2 className="h2 fw-bold text-dark mb-0">
+                Tradición cervecera y ambiente familiar en Curacaví
+              </h2>
+              <div className="gh-divider" />
             </div>
-          ))}
+            <div className="col-lg-7">
+              <p className="text-secondary mb-3">
+                En <strong>Cervecería Green House</strong> combinamos recetas artesanales
+                con carácter —como nuestra Blonde Brasil, Lost Cat, IPA Compa y San Juan—
+                junto a un patio cervecero pensado para desconectarse a pasos de la Ruta 68.
+              </p>
+              <p className="text-secondary mb-4">
+                Ya sea que quieras llenar tu growler recién tirado del barril para llevar a
+                casa o pasar la tarde entre schops helados, ribs ahumadas y noches de bingo,
+                siempre hay una pinta esperando por ti.
+              </p>
+              <Link to="/nosotros" className="btn btn-outline-dark btn-sm fw-semibold px-3">
+                Conocer más sobre Green House →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Sección destacada: Tour Cervecero */}
-      <section id="tour-cervecero" className="container my-5">
-        <div
-          className="card border-0 shadow overflow-hidden"
-          style={{ backgroundColor: '#1e1915', color: '#f7f5f0' }}
-        >
-          <div className="card-body p-4 p-md-5">
-            <div className="row align-items-center g-4">
-              <div className="col-lg-7">
-                <span className="badge bg-warning text-dark mb-2 px-3 py-2">
-                  EXPERIENCIA EN PLANTA · CURACAVÍ
-                </span>
-                <h2 className="h3 fw-bold text-white mb-3">
-                  Tours Cerveceros: Conoce cómo hacemos nuestra cerveza
-                </h2>
-                <p className="opacity-75 mb-3">
-                  Te invitamos a recorrer nuestra planta en Curacaví y vivir de cerca
-                  todo el proceso artesanal detrás de cada pinta. Ideal para grupos de
-                  amigos, familias, paseos de fin de semana o salidas de empresa.
+      {/* 3. FORMATOS Y MODALIDAD DE COMPRA */}
+      <section className="py-5">
+        <div className="container">
+          <div className="text-center mb-4">
+            <p className="gh-kicker mb-1">Cómo disfrutarla</p>
+            <h2 className="h3 fw-bold text-dark">Nuestros formatos</h2>
+          </div>
+
+          <div className="row g-4">
+            <div className="col-md-4">
+              <div className="gh-format-card rounded p-4 h-100">
+                <div className="d-flex justify-content-between align-items-center mb-2">
+                  <span className="fs-3">🍾</span>
+                  <span className="badge text-bg-success">🚚 Envío y Retiro</span>
+                </div>
+                <h3 className="h5 fw-bold mb-2">Botellas 330 cc</h3>
+                <p className="small text-secondary mb-3">
+                  Formato individual bien frío, ideal para armar tu mix artesanal y pedir
+                  con despacho a domicilio o retiro en local.
                 </p>
-                <ul className="list-unstyled small mb-4">
-                  <li className="mb-2">
-                    🌾 <strong>Recorrido guiado:</strong> conoce los granos, lúpulos,
-                    maceración, cocción y fermentación paso a paso.
-                  </li>
-                  <li className="mb-2">
-                    🍻 <strong>Degustación guiada:</strong> prueba nuestros estilos
-                    (Blonde, Ámbar, IPA y ediciones especiales) explicados por el cervecero.
-                  </li>
-                  <li className="mb-0">
-                    🍖 <strong>Patio cervecero:</strong> quédate después del tour a
-                    disfrutar papas bravas, parrilla y música en vivo.
-                  </li>
-                </ul>
-                <div className="d-flex flex-wrap gap-2">
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMERO}?text=${MSG_TOUR}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-ambar fw-semibold"
-                  >
-                    💬 Consultar y reservar Tour
-                  </a>
-                  <Link to="/contacto" className="btn btn-outline-light">
-                    Ver ubicación y horarios
-                  </Link>
-                </div>
+                <span className="fw-bold text-primary">Desde $2.500</span>
               </div>
+            </div>
 
-              <div className="col-lg-5 text-center">
-                <div
-                  className="p-4 rounded-4 border border-success"
-                  style={{ backgroundColor: 'rgba(27, 94, 32, 0.28)' }}
-                >
-                  <div className="display-4 mb-2">🏭🍺</div>
-                  <h3 className="h5 fw-bold text-white mb-2">
-                    Tour Guiado + Degustación
-                  </h3>
-                  <p className="small opacity-75 mb-3">
-                    Cupos con reserva previa por WhatsApp. Ubicados en Ruta 68 Km 45,
-                    Curacaví.
-                  </p>
-                  <span className="badge text-bg-success px-3 py-2">
-                    Miércoles a Sábado · 14:00 a 22:00 hrs
-                  </span>
+            <div className="col-md-4">
+              <div className="gh-format-card rounded p-4 h-100">
+                <div className="d-flex justify-content-between align-items-center mb-2">
+                  <span className="fs-3">🫙</span>
+                  <span className="badge text-bg-success">🚚 Envío y Retiro</span>
                 </div>
+                <h3 className="h5 fw-bold mb-2">Growlers 1.9 L</h3>
+                <p className="small text-secondary mb-3">
+                  Botellón de vidrio llenado directo desde el barril para mantener todo el
+                  aroma y frescura en tu junta en casa.
+                </p>
+                <span className="fw-bold text-primary">Desde $8.000</span>
+              </div>
+            </div>
+
+            <div className="col-md-4">
+              <div className="gh-format-card rounded p-4 h-100">
+                <div className="d-flex justify-content-between align-items-center mb-2">
+                  <span className="fs-3">🍻</span>
+                  <span className="badge text-bg-warning">Solo en el local</span>
+                </div>
+                <h3 className="h5 fw-bold mb-2">Schops & Parrilla</h3>
+                <p className="small text-secondary mb-3">
+                  Pintas de 500 cc recién tiradas, papas bravas y ribs ahumadas a la leña
+                  exclusivas para disfrutar en nuestro patio.
+                </p>
+                <span className="fw-bold text-primary">Desde $4.000</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Categorías */}
-      <section className="container my-5">
-        <h2 className="h4 fw-bold mb-3">Explora nuestra carta</h2>
-        <div className="d-flex flex-wrap gap-2">
-          {categorias.map((cat) => (
-            <Link
-              key={cat}
-              to="/categorias"
-              className="btn btn-outline-primary btn-sm px-3"
-            >
-              {cat}
+      {/* 4. DESTACADOS DE LA CARTA (CONECTADO A TU BACKEND) */}
+      <section className="py-5 bg-white border-top">
+        <div className="container">
+          <div className="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <div>
+              <p className="gh-kicker mb-1">La Carta</p>
+              <h2 className="h3 fw-bold text-dark mb-0">Favoritas de la casa</h2>
+            </div>
+            <Link to="/productos" className="btn btn-outline-primary btn-sm fw-semibold">
+              Ver todos los productos →
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Productos destacados (fila de 3 simétrica) */}
-      <section className="container my-5">
-        <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-          <h2 className="h4 fw-bold mb-0">Destacados de la casa</h2>
-          <Link to="/productos" className="btn btn-outline-primary btn-sm">
-            Ver toda la carta →
-          </Link>
-        </div>
-
-        {destacados.length === 0 ? (
-          <div className="alert alert-light border text-center py-4">
-            Cargando las cervezas de Green House...
           </div>
-        ) : (
+
           <div className="row">
             {destacados.map((producto) => (
               <ProductCard key={producto.id} producto={producto} />
             ))}
           </div>
-        )}
+        </div>
       </section>
 
-      {/* 6. Invitación al Patio y Eventos */}
-      <section className="container my-5">
-        <div className="card border-0 shadow-sm overflow-hidden">
-          <div className="card-body p-4 p-md-5 bg-white">
-            <div className="row align-items-center g-4">
-              <div className="col-lg-8">
-                <h3 className="h4 fw-bold text-primary mb-2">
-                  Vive el Patio Cervecero en Curacaví
-                </h3>
-                <p className="text-secondary mb-3">
-                  Cada semana tenemos panoramas en Green House: Noches de Bingo,
-                  Feria de las Pulgas, música en vivo, parrilla y schops recién
-                  servidos. Síguenos en Instagram para enterarte de todas las fechas.
-                </p>
-                <div className="d-flex flex-wrap gap-2">
-                  <Link to="/blog" className="btn btn-primary">
-                    Ver cartelera de eventos
-                  </Link>
-                  <a
-                    href="https://www.instagram.com/greenhousebeer/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-outline-primary"
-                  >
-                    Ir a @greenhousebeer
-                  </a>
-                </div>
-              </div>
-              <div className="col-lg-4 text-center">
-                <div
-                  className="p-4 rounded-4"
-                  style={{ backgroundColor: 'var(--gh-verde-suave)' }}
-                >
-                  <div className="fs-1 mb-2">🍻</div>
-                  <div className="fw-bold text-primary">¡Te esperamos!</div>
-                  <div className="small text-secondary mt-1">
-                    Ruta 68 Km 45 · Curacaví
-                  </div>
-                </div>
-              </div>
+      {/* 5. BANDA OSCURA: PATIO CERVECERO, HORARIOS Y RESERVAS */}
+      <section className="gh-dark-band py-5">
+        <div className="container py-2">
+          <div className="row align-items-center g-4">
+            <div className="col-lg-8">
+              <p className="gh-kicker mb-1">Visítanos</p>
+              <h2 className="h3 fw-bold text-white mb-2">
+                Patio Cervecero Green House
+              </h2>
+              <p className="text-light opacity-75 mb-3">
+                Te esperamos de <strong>miércoles a sábado, de 14:00 a 22:00 hrs</strong> en{' '}
+                <strong>Ruta 68 Km 45, Curacaví</strong>. Noches de bingo, feria de las
+                pulgas, música y cerveza fresca directo del barril.
+              </p>
+            </div>
+            <div className="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
+                  'Hola Green House! Quiero consultar por horarios o reservar mesa.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gh-gold"
+              >
+                💬 Reservar por WhatsApp
+              </a>
+              <Link to="/contacto" className="btn btn-outline-light">
+                Ver mapa
+              </Link>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
