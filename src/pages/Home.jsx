@@ -57,7 +57,7 @@ export function Home() {
       </section>
 
       {/* 2. SECCIÓN NUESTRA HISTORIA / IDENTIDAD (BLOQUE CLARO) */}
-      <section className="py-5 bg-white border-bottom">
+      <section className="py-5 bg-white border-bottom gh-costados">
         <div className="container py-3">
           <div className="row align-items-center g-4">
             <div className="col-lg-5">
@@ -87,7 +87,7 @@ export function Home() {
       </section>
 
       {/* 3. FORMATOS Y MODALIDAD DE COMPRA */}
-      <section className="py-5">
+      <section className="py-5 gh-costados">
         <div className="container">
           <div className="text-center mb-4">
             <p className="gh-kicker mb-1">Cómo disfrutarla</p>
@@ -144,7 +144,7 @@ export function Home() {
       </section>
 
       {/* 4. DESTACADOS DE LA CARTA (CONECTADO A TU BACKEND) */}
-      <section className="py-5 bg-white border-top">
+      <section className="py-5 bg-white border-top gh-costados">
         <div className="container">
           <div className="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
             <div>

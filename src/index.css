@@ -6,12 +6,9 @@
 
 body {
   margin: 0;
-  background-color: #173624 !important;
-  background-image: url('/imagenes/fondo-greenhouse.jpg');
-  background-repeat: repeat;
-  background-position: top center;
-  background-size: 520px auto;
-  background-attachment: fixed;
+  background-color: #f8f7f2 !important;
+  background-image: none !important;
+  overflow-x: hidden;
 }
 
 #root {
@@ -22,27 +19,7 @@ body {
   box-sizing: border-box;
 }
 
-.site-container {
-  width: 100%;
-  max-width: 1180px;
-  min-height: calc(100vh - 60px);
-  margin: 0 auto;
-  background-color: #f8f7f2;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-}
-
-@media (max-width: 991px) {
-  body {
-    background-image: none;
-    background-color: #f8f7f2 !important;
-  }
-
-  .site-container {
-    max-width: 100%;
-    box-shadow: none;
-  }
-}
-
+/* Simetría de imágenes en tarjetas de productos */
 .card-producto .img-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -59,14 +36,15 @@ body {
   display: block;
 }
 
+/* --- HERO EDITORIAL FULL WIDTH --- */
 .gh-hero {
   position: relative;
-  min-height: 540px;
+  min-height: 580px;
   display: flex;
   align-items: center;
-  background-color: #111613;
+  background-color: #0e1712;
   background-image:
-    linear-gradient(90deg, rgba(12, 18, 14, 0.92) 0%, rgba(12, 18, 14, 0.72) 48%, rgba(12, 18, 14, 0.25) 100%),
+    linear-gradient(90deg, rgba(10, 18, 13, 0.92) 0%, rgba(10, 18, 13, 0.72) 48%, rgba(10, 18, 13, 0.25) 100%),
     url('/imagenes/hero-greenhouse.jpg');
   background-size: cover;
   background-position: right center;
@@ -74,7 +52,7 @@ body {
 }
 
 .gh-kicker {
-  color: #e0a943;
+  color: #d49b38;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -82,9 +60,9 @@ body {
 }
 
 .gh-hero-title {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.02em;
   color: #ffffff;
 }
@@ -97,7 +75,7 @@ body {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: 0.85rem;
-  padding: 0.75rem 1.6rem;
+  padding: 0.8rem 1.7rem;
 }
 
 .btn-gh-gold:hover {
@@ -107,7 +85,7 @@ body {
 }
 
 .gh-dark-band {
-  background-color: #122118;
+  background-color: #102b1b;
   color: #f8f7f2;
 }
 
@@ -120,20 +98,65 @@ body {
 
 .gh-format-card {
   background-color: #ffffff;
-  border: 1px solid rgba(18, 33, 24, 0.08);
+  border: 1px solid rgba(16, 43, 27, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .gh-format-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+}
+
+/* --- DECORACIÓN PARA LOS ESPACIOS EN BLANCO DE IZQUIERDA Y DERECHA --- */
+.gh-costados {
+  position: relative;
+  overflow: hidden;
+}
+
+.gh-costados > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.gh-costados::before,
+.gh-costados::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  background-image: url('/imagenes/borde-lupulo.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: 0.22; /* Súbelo a 0.75 si quieres que se vea bien marcado y nítido */
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gh-costados::before {
+  left: -35px;
+  transform: translateY(-50%);
+}
+
+.gh-costados::after {
+  right: -35px;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+/* En pantallas medianas y celulares se oculta para no tapar el contenido */
+@media (max-width: 1320px) {
+  .gh-costados::before,
+  .gh-costados::after {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {
   .gh-hero {
     min-height: 460px;
     background-image:
-      linear-gradient(180deg, rgba(12, 18, 14, 0.82) 0%, rgba(12, 18, 14, 0.88) 100%),
+      linear-gradient(180deg, rgba(10, 18, 13, 0.82) 0%, rgba(10, 18, 13, 0.9) 100%),
       url('/imagenes/hero-greenhouse.jpg');
     background-position: center;
   }
