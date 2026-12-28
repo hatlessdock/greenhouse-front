@@ -346,3 +346,86 @@ main .bg-white .text-primary,
 main .gh-format-card .text-primary {
   color: #176333 !important;
 }
+
+/* 1. Asegurar texto oscuro en cualquier caja o alerta blanca/clara */
+main .bg-white,
+main .bg-light,
+main .alert-light {
+  color: #212529 !important;
+}
+
+main .bg-light .text-secondary,
+main .bg-light .text-muted {
+  color: #465348 !important;
+}
+
+main .bg-light .text-dark {
+  color: #183D2A !important;
+}
+
+main .bg-light .text-primary {
+  color: #176333 !important;
+}
+
+/* 2. Botones con borde (outline) legibles sobre el fondo verde oscuro */
+main .btn-outline-primary,
+main .btn-outline-dark,
+main .btn-outline-secondary {
+  color: #f4f2eb !important;
+  border-color: rgba(244, 242, 235, 0.55) !important;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+main .btn-outline-primary:hover,
+main .btn-outline-dark:hover,
+main .btn-outline-secondary:hover {
+  background-color: #f4f2eb !important;
+  border-color: #f4f2eb !important;
+  color: #183D2A !important;
+}
+
+main .btn-outline-success {
+  color: #d8f5e3 !important;
+  border-color: rgba(167, 243, 208, 0.75) !important;
+  background-color: rgba(25, 135, 84, 0.18);
+}
+
+main .btn-outline-success:hover {
+  background-color: #198754 !important;
+  border-color: #198754 !important;
+  color: #ffffff !important;
+}
+
+/* Mantener los botones outline con colores normales dentro de tarjetas/cajas claras */
+main .card:not(.card-producto) .btn-outline-primary,
+main .modal-content .btn-outline-primary,
+main .bg-white .btn-outline-primary {
+  color: #176333 !important;
+  border-color: #176333 !important;
+  background-color: transparent;
+}
+
+main .card:not(.card-producto) .btn-outline-primary:hover,
+main .modal-content .btn-outline-primary:hover,
+main .bg-white .btn-outline-primary:hover {
+  background-color: #176333 !important;
+  color: #ffffff !important;
+}
+
+main .card:not(.card-producto) .btn-outline-secondary,
+main .card:not(.card-producto) .btn-outline-dark,
+main .modal-content .btn-outline-secondary,
+main .bg-white .btn-outline-dark {
+  color: #465348 !important;
+  border-color: #C9D2C4 !important;
+  background-color: transparent;
+}
+
+main .card:not(.card-producto) .btn-outline-secondary:hover,
+main .card:not(.card-producto) .btn-outline-dark:hover,
+main .modal-content .btn-outline-secondary:hover,
+main .bg-white .btn-outline-dark:hover {
+  background-color: #183D2A !important;
+  border-color: #183D2A !important;
+  color: #ffffff !important;
+}
