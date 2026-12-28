@@ -291,3 +291,58 @@ body::before {
     background-position: center;
   }
 }
+
+/* --- LEGIBILIDAD DE TEXTOS SOBRE EL FONDO VERDE OSCURO --- */
+main .text-secondary,
+main .text-muted,
+main .form-label,
+main .form-text {
+  color: rgba(244, 242, 235, 0.88) !important;
+}
+
+main .text-primary,
+main .text-dark {
+  color: #ffffff !important;
+}
+
+main hr {
+  border-color: rgba(255, 255, 255, 0.25);
+  opacity: 1;
+}
+
+/* Mantener textos oscuros dentro de tarjetas, cajas blancas, alertas y modales */
+main .card .text-secondary,
+main .card .text-muted,
+main .card .form-text,
+main .modal-content .text-secondary,
+main .modal-content .text-muted,
+main .resumen-caja .text-secondary,
+main .resumen-caja .text-muted,
+main .alert .text-secondary,
+main .alert .text-muted,
+main .bg-white .text-secondary,
+main .bg-white .text-muted,
+main .gh-format-card .text-secondary,
+main .gh-format-card .text-muted {
+  color: #465348 !important;
+}
+
+main .card .form-label,
+main .card .text-dark,
+main .modal-content .form-label,
+main .modal-content .text-dark,
+main .resumen-caja .text-dark,
+main .alert .text-dark,
+main .bg-white .text-dark,
+main .gh-format-card .text-dark {
+  color: #183D2A !important;
+}
+
+main .card .text-primary,
+main .modal-content .text-primary,
+main .resumen-caja .text-primary,
+main .alert .text-primary,
+main .bg-white .text-primary,
+main .gh-format-card .text-primary {
+  color: #176333 !important;
+}
