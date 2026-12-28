@@ -8,9 +8,9 @@ body {
   margin: 0;
   background-color: #173624 !important;
   background-image: url('/imagenes/fondo-greenhouse.jpg');
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   background-position: top center;
-  background-size: cover;
+  background-size: 520px auto;
   background-attachment: fixed;
 }
 
