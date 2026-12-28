@@ -2,16 +2,56 @@
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+
+  --gh-card-bg: #EAE8D9;
+  --gh-card-title: #183D2A;
+  --gh-card-desc: #465348;
+  --gh-card-price: #176333;
+  --gh-card-promo: #E9AD22;
+  --gh-card-btn: #176333;
+  --gh-card-btn-hover: #114C27;
+  --gh-card-border: #C9D2C4;
 }
 
+html,
 body {
   margin: 0;
-  background-color: #f8f7f2 !important;
-  background-image: none !important;
+  padding: 0;
+  min-height: 100%;
   overflow-x: hidden;
 }
 
+/* Un solo degradado suave y continuo (esmeralda -> verde petróleo -> esmeralda) */
+body {
+  color: #f4f2eb;
+  background-color: #1c4340 !important;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 0% 0%, rgba(45, 150, 90, 0.65) 0%, rgba(45, 150, 90, 0) 70%),
+    radial-gradient(ellipse 75% 65% at 100% 100%, rgba(42, 142, 85, 0.6) 0%, rgba(42, 142, 85, 0) 70%),
+    linear-gradient(135deg, #246f49 0%, #1c4441 50%, #1e4d46 78%, #257a4d 100%) !important;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Textura sutil de lúpulos sobre el degradado */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/imagenes/fondo-lupulos.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  z-index: 0;
+}
+
 #root {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 100svh;
   display: flex;
@@ -19,12 +59,26 @@ body {
   box-sizing: border-box;
 }
 
-/* Simetría de imágenes en tarjetas de productos */
+/* Quita cualquier línea o borde raro debajo del Navbar */
+.navbar {
+  border-bottom: none !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* Mantener texto oscuro legible dentro de tarjetas, modales y cajas blancas */
+.card,
+.modal-content,
+.resumen-caja,
+.alert-light {
+  color: #212529;
+}
+
+/* Simetría sin cortar botellas/growlers */
 .card-producto .img-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background-color: #173624;
+  background-color: #163532;
 }
 
 .card-producto .img-wrap img,
@@ -32,27 +86,139 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 25%;
   display: block;
 }
 
-/* --- HERO EDITORIAL FULL WIDTH --- */
+/* Paleta crema artesanal exclusiva para tarjetas de productos */
+.card-producto {
+  background-color: var(--gh-card-bg) !important;
+  border: 1px solid var(--gh-card-border) !important;
+  box-shadow: 0 6px 18px rgba(10, 26, 18, 0.14) !important;
+  color: var(--gh-card-desc);
+}
+
+.card-producto .card-body,
+.card-producto .card-footer {
+  background-color: var(--gh-card-bg) !important;
+}
+
+.card-producto .card-footer {
+  border-top: 1px solid var(--gh-card-border) !important;
+}
+
+.card-producto .card-title,
+.card-producto h3,
+.card-producto h4,
+.card-producto h5,
+.card-producto h6 {
+  color: var(--gh-card-title) !important;
+}
+
+.card-producto .card-text,
+.card-producto p,
+.card-producto .text-secondary,
+.card-producto .text-muted {
+  color: var(--gh-card-desc) !important;
+}
+
+.card-producto .text-primary,
+.card-producto .precio,
+.card-producto .card-price {
+  color: var(--gh-card-price) !important;
+}
+
+.card-producto .precio-tachado {
+  color: var(--gh-card-desc) !important;
+  opacity: 0.75;
+}
+
+.card-producto .badge-oferta,
+.card-producto .badge.text-bg-warning,
+.card-producto .badge.bg-warning {
+  background-color: var(--gh-card-promo) !important;
+  color: var(--gh-card-title) !important;
+}
+
+.card-producto .badge.text-bg-light {
+  background-color: rgba(255, 255, 255, 0.55) !important;
+  border-color: var(--gh-card-border) !important;
+  color: var(--gh-card-title) !important;
+}
+
+.card-producto .btn-primary {
+  background-color: var(--gh-card-btn) !important;
+  border-color: var(--gh-card-btn) !important;
+  color: #ffffff !important;
+}
+
+.card-producto .btn-primary:hover,
+.card-producto .btn-primary:focus {
+  background-color: var(--gh-card-btn-hover) !important;
+  border-color: var(--gh-card-btn-hover) !important;
+  color: #ffffff !important;
+}
+
+.card-producto .btn-outline-primary {
+  color: var(--gh-card-btn) !important;
+  border-color: var(--gh-card-btn) !important;
+}
+
+.card-producto .btn-outline-primary:hover,
+.card-producto .btn-outline-primary:focus {
+  background-color: var(--gh-card-btn) !important;
+  border-color: var(--gh-card-btn) !important;
+  color: #ffffff !important;
+}
+
+.card-producto .btn-outline-secondary {
+  color: var(--gh-card-desc) !important;
+  border-color: var(--gh-card-border) !important;
+}
+
+.card-producto .btn-outline-secondary:hover,
+.card-producto .btn-outline-secondary:focus {
+  background-color: var(--gh-card-border) !important;
+  border-color: var(--gh-card-border) !important;
+  color: var(--gh-card-title) !important;
+}
+
+.card-producto .btn-light.disabled {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  border-color: var(--gh-card-border) !important;
+  color: var(--gh-card-title) !important;
+  opacity: 1;
+}
+
+/* --- HERO SIN CORTES DUROS --- */
 .gh-hero {
   position: relative;
-  min-height: 580px;
+  min-height: 540px;
   display: flex;
   align-items: center;
-  background-color: #0e1712;
+  background-color: transparent;
   background-image:
-    linear-gradient(90deg, rgba(10, 18, 13, 0.92) 0%, rgba(10, 18, 13, 0.72) 48%, rgba(10, 18, 13, 0.25) 100%),
+    linear-gradient(
+      180deg,
+      rgba(15, 36, 33, 0.55) 0%,
+      rgba(15, 36, 33, 0.35) 75%,
+      rgba(28, 68, 65, 0) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(14, 34, 31, 0.85) 0%,
+      rgba(14, 34, 31, 0.55) 50%,
+      rgba(14, 34, 31, 0.15) 100%
+    ),
     url('/imagenes/hero-greenhouse.jpg');
   background-size: cover;
   background-position: right center;
   color: #f8f7f2;
+  border: none !important;
 }
 
 .gh-kicker {
-  color: #d49b38;
+  color: #e6b450;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -84,8 +250,15 @@ body {
   color: #111613;
 }
 
+/* Secciones completamente transparentes para que NO haya franjas ni cortes */
+.gh-section-soft {
+  background-color: transparent !important;
+  border: none !important;
+}
+
 .gh-dark-band {
-  background-color: #102b1b;
+  background-color: rgba(12, 31, 29, 0.45);
+  border: none !important;
   color: #f8f7f2;
 }
 
@@ -98,65 +271,22 @@ body {
 
 .gh-format-card {
   background-color: #ffffff;
-  border: 1px solid rgba(16, 43, 27, 0.08);
+  color: #212529;
+  border: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .gh-format-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
-}
-
-/* --- DECORACIÓN PARA LOS ESPACIOS EN BLANCO DE IZQUIERDA Y DERECHA --- */
-.gh-costados {
-  position: relative;
-  overflow: hidden;
-}
-
-.gh-costados > .container {
-  position: relative;
-  z-index: 2;
-}
-
-.gh-costados::before,
-.gh-costados::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 240px;
-  height: 240px;
-  background-image: url('/imagenes/borde-lupulo.png');
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
-  opacity: 0.22; /* Súbelo a 0.75 si quieres que se vea bien marcado y nítido */
-  pointer-events: none;
-  z-index: 1;
-}
-
-.gh-costados::before {
-  left: -35px;
-  transform: translateY(-50%);
-}
-
-.gh-costados::after {
-  right: -35px;
-  transform: translateY(-50%) scaleX(-1);
-}
-
-/* En pantallas medianas y celulares se oculta para no tapar el contenido */
-@media (max-width: 1320px) {
-  .gh-costados::before,
-  .gh-costados::after {
-    display: none;
-  }
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
 }
 
 @media (max-width: 767px) {
   .gh-hero {
     min-height: 460px;
     background-image:
-      linear-gradient(180deg, rgba(10, 18, 13, 0.82) 0%, rgba(10, 18, 13, 0.9) 100%),
+      linear-gradient(180deg, rgba(14, 34, 31, 0.75) 0%, rgba(28, 68, 65, 0) 100%),
       url('/imagenes/hero-greenhouse.jpg');
     background-position: center;
   }

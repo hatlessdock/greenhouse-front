@@ -56,29 +56,30 @@ export function Home() {
         </div>
       </section>
 
-      {/* 2. SECCIÓN NUESTRA HISTORIA / IDENTIDAD (BLOQUE CLARO) */}
-      <section className="py-5 bg-white border-bottom gh-costados">
+      {/* 2. SECCIÓN NUESTRA HISTORIA / IDENTIDAD */}
+      <section className="py-5 gh-section-soft">
         <div className="container py-3">
           <div className="row align-items-center g-4">
             <div className="col-lg-5">
               <p className="gh-kicker mb-1">Nuestra Cervecería</p>
-              <h2 className="h2 fw-bold text-dark mb-0">
+              <h2 className="h2 fw-bold text-white mb-0">
                 Tradición cervecera y ambiente familiar en Curacaví
               </h2>
               <div className="gh-divider" />
             </div>
             <div className="col-lg-7">
-              <p className="text-secondary mb-3">
-                En <strong>Cervecería Green House</strong> combinamos recetas artesanales
-                con carácter —como nuestra Blonde Brasil, Lost Cat, IPA Compa y San Juan—
-                junto a un patio cervecero pensado para desconectarse a pasos de la Ruta 68.
+              <p className="text-light opacity-75 mb-3">
+                En <strong className="text-white">Cervecería Green House</strong> combinamos
+                recetas artesanales con carácter —como nuestra Blonde Brasil, Lost Cat, IPA
+                Compa y San Juan— junto a un patio cervecero pensado para desconectarse a
+                pasos de la Ruta 68.
               </p>
-              <p className="text-secondary mb-4">
+              <p className="text-light opacity-75 mb-4">
                 Ya sea que quieras llenar tu growler recién tirado del barril para llevar a
                 casa o pasar la tarde entre schops helados, ribs ahumadas y noches de bingo,
                 siempre hay una pinta esperando por ti.
               </p>
-              <Link to="/nosotros" className="btn btn-outline-dark btn-sm fw-semibold px-3">
+              <Link to="/nosotros" className="btn btn-outline-light btn-sm fw-semibold px-3">
                 Conocer más sobre Green House →
               </Link>
             </div>
@@ -87,11 +88,11 @@ export function Home() {
       </section>
 
       {/* 3. FORMATOS Y MODALIDAD DE COMPRA */}
-      <section className="py-5 gh-costados">
+      <section className="py-5">
         <div className="container">
           <div className="text-center mb-4">
             <p className="gh-kicker mb-1">Cómo disfrutarla</p>
-            <h2 className="h3 fw-bold text-dark">Nuestros formatos</h2>
+            <h2 className="h3 fw-bold text-white">Nuestros formatos</h2>
           </div>
 
           <div className="row g-4">
@@ -143,15 +144,15 @@ export function Home() {
         </div>
       </section>
 
-      {/* 4. DESTACADOS DE LA CARTA (CONECTADO A TU BACKEND) */}
-      <section className="py-5 bg-white border-top gh-costados">
+      {/* 4. DESTACADOS DE LA CARTA */}
+      <section className="py-5 gh-section-soft">
         <div className="container">
           <div className="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
             <div>
               <p className="gh-kicker mb-1">La Carta</p>
-              <h2 className="h3 fw-bold text-dark mb-0">Favoritas de la casa</h2>
+              <h2 className="h3 fw-bold text-white mb-0">Favoritas de la casa</h2>
             </div>
-            <Link to="/productos" className="btn btn-outline-primary btn-sm fw-semibold">
+            <Link to="/productos" className="btn btn-outline-light btn-sm fw-semibold">
               Ver todos los productos →
             </Link>
           </div>
