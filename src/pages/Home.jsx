@@ -6,6 +6,26 @@ import ProductCard from '../components/organisms/ProductCard.jsx';
 
 const WHATSAPP_NUMERO = '56954233246';
 
+const ordenarCervezasPrimero = (lista) => {
+  const esCerveza = (p) => {
+    const texto = `${p.categoria || ''} ${p.nombre || ''} ${p.estilo || ''}`.toLowerCase();
+    return (
+      texto.includes('cerveza') ||
+      texto.includes('botella') ||
+      texto.includes('growler') ||
+      texto.includes('schop') ||
+      texto.includes('ipa') ||
+      texto.includes('blonde') ||
+      texto.includes('lager') ||
+      texto.includes('stout') ||
+      texto.includes('ámbar') ||
+      texto.includes('ambar')
+    );
+  };
+
+  return [...lista].sort((a, b) => Number(esCerveza(b)) - Number(esCerveza(a)));
+};
+
 export function Home() {
   const [productos, setProductos] = useState(obtenerProductos());
 
@@ -22,7 +42,7 @@ export function Home() {
       });
   }, []);
 
-  const destacados = productos.slice(0, 3);
+  const destacados = ordenarCervezasPrimero(productos).slice(0, 3);
 
   return (
     <div>

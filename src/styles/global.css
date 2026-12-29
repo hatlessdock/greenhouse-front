@@ -133,3 +133,16 @@ body {
   background-color: #1ebe5d;
   color: #ffffff;
 }
+@media (max-width: 767px) {
+  .btn-whatsapp-flotante {
+    bottom: 14px;
+    right: 14px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  .footer-greenhouse {
+    padding-bottom: 72px !important;
+  }
+}
