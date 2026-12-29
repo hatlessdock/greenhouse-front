@@ -121,14 +121,37 @@ main .btn-outline-success {
   --bs-btn-hover-border-color: #198754;
 }
 
-/* Reset automático para cualquier caja blanca/clara (tarjetas, modales, alertas) */
+main .btn-outline-danger {
+  --bs-btn-color: #ffe0e3;
+  --bs-btn-border-color: rgba(255, 148, 158, 0.8);
+  --bs-btn-bg: rgba(220, 53, 69, 0.22);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #dc3545;
+  --bs-btn-hover-border-color: #dc3545;
+}
+
+main .btn-outline-warning {
+  --bs-btn-color: #ffefc2;
+  --bs-btn-border-color: rgba(233, 173, 34, 0.85);
+  --bs-btn-bg: rgba(233, 173, 34, 0.16);
+  --bs-btn-hover-color: #111613;
+  --bs-btn-hover-bg: var(--gh-card-promo);
+  --bs-btn-hover-border-color: var(--gh-card-promo);
+}
+
+/* Reset automático para cajas claras, inputs, selects y menús desplegables */
 .card,
 .modal-content,
 .resumen-caja,
 .gh-format-card,
 main .bg-white,
 main .bg-light,
-main .alert-light {
+main .alert-light,
+main .form-control,
+main .form-select,
+main .input-group-text,
+main .dropdown-menu {
+  --bs-body-bg: #ffffff;
   --bs-body-color: #212529;
   --bs-body-color-rgb: 33, 37, 41;
   --bs-heading-color: var(--gh-card-title);
@@ -162,6 +185,17 @@ main .bg-white .btn-outline-dark {
   --bs-btn-hover-color: var(--gh-card-title);
   --bs-btn-hover-bg: var(--gh-card-border);
   --bs-btn-hover-border-color: var(--gh-card-border);
+}
+
+.card .btn-outline-danger,
+.modal-content .btn-outline-danger,
+main .bg-white .btn-outline-danger {
+  --bs-btn-color: #dc3545;
+  --bs-btn-border-color: #dc3545;
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #dc3545;
+  --bs-btn-hover-border-color: #dc3545;
 }
 
 /* ==========================================================================

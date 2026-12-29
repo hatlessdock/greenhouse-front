@@ -229,7 +229,7 @@ export function Admin() {
     <div className="container py-5">
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <h1 className="h3 mb-0">Panel de Administración</h1>
-        <Link to="/admin/vetados" className="btn btn-outline-danger btn-sm">
+        <Link to="/admin/vetados" className="btn btn-outline-warning btn-sm">
           🏆 Clientes Felices
         </Link>
       </div>
